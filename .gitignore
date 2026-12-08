@@ -1,0 +1,55 @@
+# Secrets, credentials & environment files
+.env
+laravel/.env
+baileys-service/.env
+config.json
+credentials.json
+token.pickle
+gdrive_config.json
+processed_history.json
+angin-surga-v3.2.py
+
+# WhatsApp sessions, incoming media & runtime storage
+baileys-service/auth/
+baileys-service/storage/
+storage/
+output/
+
+# Databases & logs
+*.sqlite
+*.sqlite-journal
+*.log
+laravel/database/*.sqlite
+laravel/storage/logs/*
+!laravel/storage/logs/.gitignore
+laravel/storage/framework/cache/*
+!laravel/storage/framework/cache/.gitignore
+laravel/storage/framework/sessions/*
+!laravel/storage/framework/sessions/.gitignore
+laravel/storage/framework/views/*
+!laravel/storage/framework/views/.gitignore
+
+# Dependencies & virtual environments
+.venv/
+node_modules/
+baileys-service/node_modules/
+laravel/node_modules/
+laravel/vendor/
+__pycache__/
+tools/__pycache__/
+
+# Portable runtime binaries & archives (downloaded by setup-oneclick.bat)
+tools/caddy/
+tools/composer/
+tools/downloads/
+tools/ffmpeg/
+tools/node/
+tools/php/
+angin surga terbaru lagi/
+*.zip
+*.rar
+*.exe
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db

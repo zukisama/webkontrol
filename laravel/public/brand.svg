@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Angin Surga">
+  <rect width="160" height="160" rx="34" fill="#0f172a"/>
+  <path d="M32 92c18-8 34-8 48 0s30 8 48 0" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M39 66c15-7 29-7 42 0s27 7 42 0" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M87 23 56 84h27l-10 53 37-70H82l5-44Z" fill="#facc15"/>
+</svg>

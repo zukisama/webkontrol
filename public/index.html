@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANGIN SURGA V2 - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="main-header">
+    <div class="brand">
+      <span class="brand-logo">💨</span>
+      <h1>ANGIN SURGA <span class="badge">V2</span></h1>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn btn-secondary shadow-btn">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-tab="wa-status">
+          <span class="nav-icon">📱</span> WhatsApp Bot
+        </a>
+        <a href="#" class="nav-item" data-tab="monitored-groups">
+          <span class="nav-icon">👥</span> Monitored Groups
+        </a>
+        <a href="#" class="nav-item" data-tab="wordpress">
+          <span class="nav-icon">📰</span> WordPress Sites
+        </a>
+        <a href="#" class="nav-item" data-tab="gform-settings">
+          <span class="nav-icon">📊</span> G-Form Settings
+        </a>
+        <a href="#" class="nav-item" data-tab="logs">
+          <span class="nav-icon">📜</span> Log Aktivitas
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-pane">
+      
+      <!-- TAB: WhatsApp Status & QR Scanner -->
+      <section id="wa-status" class="tab-content active">
+        <div class="card">
+          <div class="card-header">
+            <h2>Koneksi WhatsApp Web</h2>
+          </div>
+          <div class="card-body wa-connection-box">
+            <div id="wa-status-indicator" class="status-indicator disconnected">
+              <span class="status-dot"></span>
+              <span class="status-text">Memuat Status...</span>
+            </div>
+            
+            <div class="qr-container" id="qr-container">
+              <div class="qr-loading-spinner"></div>
+              <p>Mempersiapkan WhatsApp Client...</p>
+            </div>
+            
+            <div class="profile-card" id="profile-card" style="display: none;">
+              <span class="avatar">👨‍💻</span>
+              <h3 id="wa-username">-</h3>
+              <p id="wa-phone">-</p>
+              <span class="connection-success">Berhasil Terhubung</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-bot-toggle">
+          <div class="card-body flex-row-between">
+            <div>
+              <h3>Bot Automasi Posting</h3>
+              <p>Ketika aktif, bot akan memantau grup dan memposting rilis otomatis.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="botActiveToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Monitored Groups -->
+      <section id="monitored-groups" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>WhatsApp Grup yang Dipantau</h2>
+            <p>Masukkan nama persis dari grup WhatsApp rilis berita yang ingin dipantau.</p>
+          </div>
+          <div class="card-body">
+            <div class="group-input-row">
+              <input type="text" id="newGroupInput" placeholder="Contoh: Humas Rilis Berita" class="form-control">
+              <button id="addGroupBtn" class="btn btn-success shadow-btn">Tambah Grup</button>
+            </div>
+            <ul class="group-list" id="groupList">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: WordPress Sites -->
+      <section id="wordpress" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>Target Situs WordPress</h2>
+            <p>Kelola situs target rilis untuk auto-posting.</p>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="modern-table">
+                <thead>
+                  <tr>
+                    <th>Situs WordPress</th>
+                    <th>Username</th>
+                    <th>Format Link</th>
+                    <th>Status Posting</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="websiteTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Form Tambah Website Target -->
+            <div class="website-input-card" style="margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+              <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">Tambah Website Target Baru</h3>
+              <div class="form-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="newSiteUrl" placeholder="URL (Contoh: https://wacanaberita.my.id)" class="form-control" style="flex: 2; min-width: 220px;">
+                <input type="text" id="newSiteUser" placeholder="Username" class="form-control" style="flex: 1; min-width: 120px;">
+                <input type="password" id="newSitePassword" placeholder="Password Aplikasi" class="form-control" style="flex: 1; min-width: 120px;">
+                <select id="newSiteLinkFormat" class="form-control" style="flex: 1; min-width: 150px;">
+                  <option value="postname">Nama Post (Slug)</option>
+                  <option value="year_month_day">index.php/Thn/Bln/Tgl/Slug</option>
+                </select>
+                <button id="addSiteBtn" class="btn btn-success shadow-btn" style="min-width: 150px;">Tambah Website</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: G-Form Settings -->
+      <section id="gform-settings" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2>Pengaturan Google Form / Sheets</h2>
+            <p>Tentukan nama default (penulis) yang akan dimasukkan ke spreadsheet saat rilis berhasil diposting.</p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="defaultAuthorInput">Penulis Default (NAMA)</label>
+              <select id="defaultAuthorInput" class="form-control">
+                <option value="Wahid Ariefin">Wahid Ariefin</option>
+                <option value="Kurnia">Kurnia</option>
+                <option value="Didin Wahyudin">Didin Wahyudin</option>
+                <option value="Ahmad Marzuqi">Ahmad Marzuqi</option>
+                <option value="Arinal Hamara">Arinal Hamara</option>
+                <option value="Arjun Octavian">Arjun Octavian</option>
+                <option value="Wahyu Hudaya">Wahyu Hudaya</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+              <label for="notificationNumberInput">Nomor WA Penerima Notifikasi Sukses (Opsional)</label>
+              <input type="text" id="notificationNumberInput" placeholder="Contoh: 08211686415" class="form-control">
+            </div>
+            <button id="saveConfigBtn" class="btn btn-primary shadow-btn">Simpan Pengaturan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Logs -->
+      <section id="logs" class="tab-content">
+        <div class="card">
+          <div class="card-header flex-row-between">
+            <h2>Log Aktivitas Bot</h2>
+            <button id="clearLogsDisplayBtn" class="btn btn-secondary shadow-btn btn-sm">Bersihkan Tampilan</button>
+          </div>
+          <div class="card-body">
+            <div class="log-viewport" id="logViewport">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

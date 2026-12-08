@@ -1,0 +1,20 @@
+{
+    "botActive": true,
+    "defaultAuthor": "Nama Author",
+    "notificationNumber": "",
+    "notificationTarget": "source_group",
+    "notificationGroupJid": "",
+    "notificationGroupName": "Berita",
+    "monitoredGroups": [
+        "Berita"
+    ],
+    "websites": [
+        {
+            "url": "https://contoh-situs.id/xmlrpc.php",
+            "username": "admin",
+            "password": "GANTI_PASSWORD_ANDA",
+            "active": true,
+            "linkFormat": "postname"
+        }
+    ]
+}
